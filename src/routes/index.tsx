@@ -16,8 +16,10 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import { LocalizedMetadata } from "@/lib/LocalizedMetadata";
+import { TrainingNewsPreview } from "@/components/site/TrainingArticle";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { lang?: string } => typeof search["lang"] === "string" ? { lang: search["lang"] } : {},
   component: Index,
   head: () => ({
     meta: [
@@ -46,6 +48,7 @@ function Index() {
         <About />
         <Services />
         <Trainings />
+        <TrainingNewsPreview />
         <Experience />
         <Projects />
         <LeadershipRecognition />

@@ -10,33 +10,65 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewsProjectManagementFundamentalsRouteImport } from './routes/news.project-management-fundamentals'
+import { Route as EnNewsProjectManagementFundamentalsRouteImport } from './routes/en.news.project-management-fundamentals'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsProjectManagementFundamentalsRoute =
+  NewsProjectManagementFundamentalsRouteImport.update({
+    id: '/news/project-management-fundamentals',
+    path: '/news/project-management-fundamentals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EnNewsProjectManagementFundamentalsRoute =
+  EnNewsProjectManagementFundamentalsRouteImport.update({
+    id: '/en/news/project-management-fundamentals',
+    path: '/en/news/project-management-fundamentals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/news/project-management-fundamentals': typeof NewsProjectManagementFundamentalsRoute
+  '/en/news/project-management-fundamentals': typeof EnNewsProjectManagementFundamentalsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/news/project-management-fundamentals': typeof NewsProjectManagementFundamentalsRoute
+  '/en/news/project-management-fundamentals': typeof EnNewsProjectManagementFundamentalsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/news/project-management-fundamentals': typeof NewsProjectManagementFundamentalsRoute
+  '/en/news/project-management-fundamentals': typeof EnNewsProjectManagementFundamentalsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/news/project-management-fundamentals'
+    | '/en/news/project-management-fundamentals'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/news/project-management-fundamentals'
+    | '/en/news/project-management-fundamentals'
+  id:
+    | '__root__'
+    | '/'
+    | '/news/project-management-fundamentals'
+    | '/en/news/project-management-fundamentals'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NewsProjectManagementFundamentalsRoute: typeof NewsProjectManagementFundamentalsRoute
+  EnNewsProjectManagementFundamentalsRoute: typeof EnNewsProjectManagementFundamentalsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +80,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/project-management-fundamentals': {
+      id: '/news/project-management-fundamentals'
+      path: '/news/project-management-fundamentals'
+      fullPath: '/news/project-management-fundamentals'
+      preLoaderRoute: typeof NewsProjectManagementFundamentalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/news/project-management-fundamentals': {
+      id: '/en/news/project-management-fundamentals'
+      path: '/en/news/project-management-fundamentals'
+      fullPath: '/en/news/project-management-fundamentals'
+      preLoaderRoute: typeof EnNewsProjectManagementFundamentalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NewsProjectManagementFundamentalsRoute:
+    NewsProjectManagementFundamentalsRoute,
+  EnNewsProjectManagementFundamentalsRoute:
+    EnNewsProjectManagementFundamentalsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
