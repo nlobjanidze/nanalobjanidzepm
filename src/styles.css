@@ -225,3 +225,91 @@ header {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--line), transparent);
 }
+
+
+/* Brand dark theme */
+.dark {
+  color-scheme: dark;
+  --ink: #E7F2FA;
+  --ink-soft: #A9C1D3;
+  --line: rgba(135, 206, 235, 0.17);
+  --surface: #0B2032;
+  --surface-2: #102A40;
+  --background: #071827;
+  --foreground: #E7F2FA;
+  --card: #0D2438;
+  --card-foreground: #E7F2FA;
+  --popover: #102A40;
+  --popover-foreground: #E7F2FA;
+  --primary: #17E3B2;
+  --primary-foreground: #0E3D6B;
+  --secondary: #15334B;
+  --secondary-foreground: #E7F2FA;
+  --muted: #15334B;
+  --muted-foreground: #A9C1D3;
+  --accent: #145DA0;
+  --accent-foreground: #E7F2FA;
+  --border: rgba(135, 206, 235, 0.18);
+  --input: rgba(135, 206, 235, 0.22);
+  --ring: #17E3B2;
+  --gradient-hero:
+    radial-gradient(80% 60% at 100% 0%, rgba(23, 227, 178, 0.14), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(20, 93, 160, 0.24), transparent 60%),
+    radial-gradient(60% 50% at 50% 50%, rgba(135, 206, 235, 0.10), transparent 65%),
+    linear-gradient(135deg, #071827 0%, #0A2236 48%, #0D2D49 100%);
+  --shadow-soft: 0 8px 32px -16px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 8px 28px -16px rgba(0, 0, 0, 0.5);
+}
+
+.dark body,
+.dark .bg-white {
+  background-color: var(--background) !important;
+  color: var(--foreground);
+}
+.dark .bg-white\/90,
+.dark .bg-white\/95 {
+  background-color: rgba(7, 24, 39, 0.94) !important;
+}
+.dark .border-white\/10 { border-color: var(--line); }
+.dark h1, .dark h2, .dark h3, .dark h4 { color: var(--ink); }
+.dark .surface-card,
+.dark .surface-soft {
+  background-color: var(--card);
+  border-color: var(--line);
+}
+
+/* Animated brand-gradient outline */
+@property --brand-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.surface-card {
+  position: relative;
+  isolation: isolate;
+}
+.surface-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--brand-border-angle), transparent 0deg, rgba(23, 227, 178, 0.05) 75deg, rgba(135, 206, 235, 0.75) 145deg, rgba(20, 93, 160, 0.65) 215deg, transparent 300deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.48;
+  animation: brand-border-drift 12s linear infinite;
+}
+.dark .surface-card::after {
+  opacity: 0.72;
+  background: conic-gradient(from var(--brand-border-angle), transparent 0deg, rgba(23, 227, 178, 0.12) 70deg, rgba(135, 206, 235, 0.9) 145deg, rgba(20, 93, 160, 0.85) 220deg, transparent 305deg);
+}
+@keyframes brand-border-drift {
+  to { --brand-border-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface-card::after { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
