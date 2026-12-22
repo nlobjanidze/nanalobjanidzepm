@@ -21,4 +21,14 @@ describe("one bilingual training article", () => {
       expect(head.links.filter((link) => link.rel === "alternate" && ["ka", "en"].includes(link.hrefLang))).toHaveLength(2);
     }
   });
+  test("both languages share the animated MP4 and retain the still fallback", () => {
+    for (const lang of ["ka", "en"]) {
+      const meta = articleHead(lang).meta;
+      const video = meta.find((tag) => tag.property === "og:video").content;
+      expect(video).toMatch(/^https:\/\/nanalobjanidzepm\.lovable\.app\/.+\.mp4$/);
+      expect(meta.find((tag) => tag.property === "og:video:secure_url").content).toBe(video);
+      expect(meta.find((tag) => tag.property === "og:video:type").content).toBe("video/mp4");
+      expect(meta.find((tag) => tag.property === "og:image").content).toBe(meta.find((tag) => tag.name === "twitter:image").content);
+    }
+  });
 });

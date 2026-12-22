@@ -6,3 +6,7 @@
 
 - [x] დაამატე დოკუმენტის სრული ორენოვანი სტატია, ფოტოები და კორპორატიული ტრენინგების ბმული.
 - [x] გადაამოწმე ენის გადართვა, მეტამონაცემები და ეკრანის სხვადასხვა ზომა.
+
+- [ ] Move news directly below navigation and repair bilingual photo lightbox and image delivery.
+- [ ] Create and attach animated Apple Messages sharing preview.
+- [ ] Verify preview and publish to check the actual live website.

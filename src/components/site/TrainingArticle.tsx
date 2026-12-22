@@ -1,4 +1,6 @@
 import { Link, useNavigate, useHydrated } from "@tanstack/react-router";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { LanguageProvider, useLanguage, type Language } from "@/lib/LanguageContext";
 import { articlePaths, articlePhotos, photoAlts, photoCredits, trainingArticle } from "@/lib/training-article";
 import logo from "@/assets/nana-logo.svg";
@@ -16,6 +18,15 @@ function ArticleContent() {
   const hydrated = useHydrated();
   const copy = trainingArticle[language];
   const en = language === "en";
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
+  const movePhoto = (step: number) => setPhotoIndex((current) => current === null ? null : (current + step + articlePhotos.length) % articlePhotos.length);
+  const photoButton = (index: number, cover = false) => <button
+    type="button" disabled={!hydrated} onClick={() => setPhotoIndex(index)}
+    aria-label={en ? `Enlarge photo ${index + 1}` : `ფოტოს გადიდება ${index + 1}`}
+    className={`block w-full rounded-2xl focus-visible:outline-2 focus-visible:outline-mint ${cover ? "mt-8" : ""}`}>
+    <img src={articlePhotos[index]!.url} alt={photoAlts[language][index]} width={index === 6 ? 1080 : 1920} height={index === 6 ? 1080 : 1280}
+      {...(cover ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} className="h-auto w-full rounded-2xl" />
+  </button>;
   return <div className="min-h-screen bg-background text-foreground" lang={language}>
     <header className="border-b border-line bg-white">
       <div className="container-x flex items-center justify-between gap-4 py-3">
@@ -34,7 +45,7 @@ function ArticleContent() {
         <Link to="/" className="text-sm font-semibold text-navy-soft">{en ? "← Back to home" : "← მთავარ გვერდზე დაბრუნება"}</Link>
         <div className="mt-8"><p className="eyebrow">{en ? "Corporate Training" : "კორპორატიული ტრენინგი"}</p></div>
         <h1 className="heading-lg mt-4 text-balance text-ink">{copy.title}</h1>
-        <img src={articlePhotos[0]!.url} alt={photoAlts[language][0]} width="1920" height="1280" fetchPriority="high" className="mt-8 w-full h-auto rounded-2xl" />
+        {photoButton(0, true)}
         <div className="mt-8 space-y-5 text-base leading-relaxed text-ink-soft">
           {copy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <p><strong className="font-semibold text-ink">{copy.trainer}</strong></p>
@@ -45,9 +56,7 @@ function ArticleContent() {
         </section>
         <section className="mt-8" aria-labelledby="training-photos">
           <h2 id="training-photos" className="heading-sm text-ink">{copy.creditsTitle}</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">{articlePhotos.slice(1).map((photo, index) => <img key={photo.asset_id} src={photo.url} alt={photoAlts[language][index + 1]} width={index === 5 ? 1080 : 1920} height={index === 5 ? 1080 : 1280} loading="lazy" className="h-auto w-full rounded-2xl" />)}</div>
-          <p className="mt-5 text-sm font-semibold text-ink">{copy.photosLabel}</p>
-          <ul className="mt-2 space-y-2 text-sm text-navy-soft">{photoCredits.map((url) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-4">{url}</a></li>)}</ul>
+          <div className="mt-5 grid items-start gap-4 sm:grid-cols-2">{articlePhotos.slice(1).map((photo, index) => <div key={photo.asset_id}>{photoButton(index + 1)}</div>)}</div>
         </section>
         <section className="surface-card mt-8 p-6 md:p-8" aria-labelledby="corporate-training">
           <p className="eyebrow">{copy.ctaTitle}</p>
@@ -55,19 +64,37 @@ function ArticleContent() {
           <div className="mt-4 space-y-3 text-ink-soft leading-relaxed">{copy.ctaParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           <Link to="/" hash="tr-corporate" search={{ lang: language }} className="cta-btn mt-6 inline-flex rounded-full bg-mint px-5 py-3 text-sm font-bold text-navy-deep">{copy.ctaButton} →</Link>
         </section>
+        <div className="mt-8">
+          <p className="text-sm font-semibold text-ink">{copy.photosLabel}</p>
+          <ul className="mt-2 space-y-2 text-sm text-navy-soft">{photoCredits.map((url) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-4">{url}</a></li>)}</ul>
+        </div>
       </article>
     </main>
+    <Dialog open={photoIndex !== null} onOpenChange={(open) => { if (!open) setPhotoIndex(null); }}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-5xl rounded-2xl p-3 sm:p-5 [&>button]:hidden"
+        onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); movePhoto(1); } if (event.key === "ArrowLeft") { event.preventDefault(); movePhoto(-1); } }}>
+        <DialogTitle className="sr-only">{en ? "Training photo gallery" : "ტრენინგის ფოტოგალერეა"}</DialogTitle>
+        <DialogDescription className="sr-only">{en ? "Browse with the arrow buttons or arrow keys. Press Escape to close." : "ფოტოები დაათვალიერეთ ისრებით. დასახურად დააჭირეთ Escape-ს."}</DialogDescription>
+        {photoIndex !== null && <img src={articlePhotos[photoIndex]!.url} alt={photoAlts[language][photoIndex]} className="max-h-[72dvh] w-full object-contain" />}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-ink">
+          <button type="button" className="min-h-11 rounded-lg px-3 hover:bg-surface" onClick={() => movePhoto(-1)} aria-label={en ? "Previous photo" : "წინა ფოტო"}>←</button>
+          <span aria-live="polite">{photoIndex !== null ? photoIndex + 1 : 0} / {articlePhotos.length}</span>
+          <button type="button" className="min-h-11 rounded-lg px-3 hover:bg-surface" onClick={() => movePhoto(1)} aria-label={en ? "Next photo" : "შემდეგი ფოტო"}>→</button>
+          <DialogClose className="min-h-11 rounded-lg px-3 hover:bg-surface">{en ? "Close gallery" : "გალერეის დახურვა"} ×</DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
   </div>;
 }
 
 export function TrainingNewsPreview() {
   const { language } = useLanguage();
   const copy = trainingArticle[language];
-  return <section className="section-y bg-surface" id="news">
+  return <section className="section-y bg-surface" style={{ paddingTop: "128px" }} id="news">
     <div className="container-x">
       <p className="eyebrow">{language === "en" ? "News" : "სიახლეები"}</p>
       <div className="surface-card mt-5 grid overflow-hidden md:grid-cols-2">
-        <img src={articlePhotos[0]!.url} alt={photoAlts[language][0]} width="1920" height="1280" loading="lazy" className="h-auto w-full self-center" />
+        <img src={articlePhotos[0]!.url} alt={photoAlts[language][0]} width="1920" height="1280" fetchPriority="high" className="h-auto w-full self-center" />
         <div className="p-6 md:p-8">
           <h2 className="heading-sm text-ink">{copy.title}</h2>
           <p className="mt-4 text-ink-soft leading-relaxed">{copy.paragraphs[0]}</p>

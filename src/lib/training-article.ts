@@ -1,11 +1,12 @@
-import photo1 from "@/assets/fundamentals-training-1.webp.asset.json";
-import photo2 from "@/assets/fundamentals-training-2.webp.asset.json";
-import photo3 from "@/assets/fundamentals-training-3.webp.asset.json";
-import photo4 from "@/assets/fundamentals-training-4.webp.asset.json";
-import photo5 from "@/assets/fundamentals-training-5.webp.asset.json";
-import photo6 from "@/assets/fundamentals-training-6.webp.asset.json";
-import photo7 from "@/assets/fundamentals-training-7.webp.asset.json";
-import share from "@/assets/fundamentals-training-share.webp.asset.json";
+import photo1 from "@/assets/training-photo-1.webp.asset.json";
+import photo2 from "@/assets/training-photo-2.webp.asset.json";
+import photo3 from "@/assets/training-photo-3.webp.asset.json";
+import photo4 from "@/assets/training-photo-4.webp.asset.json";
+import photo5 from "@/assets/training-photo-5.webp.asset.json";
+import photo6 from "@/assets/training-photo-6.webp.asset.json";
+import photo7 from "@/assets/training-photo-7.webp.asset.json";
+import share from "@/assets/training-cover.webp.asset.json";
+import previewVideo from "@/assets/fundamentals-preview.mp4.asset.json";
 
 export const trainingArticle = {
   "ka": {
@@ -90,6 +91,11 @@ export function articleHead(language: "ka" | "en") {
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: photoAlts[language][0] },
+      { property: "og:video", content: origin + previewVideo.url },
+      { property: "og:video:secure_url", content: origin + previewVideo.url },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1200" },
+      { property: "og:video:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: copy.title },
       { name: "twitter:description", content: copy.paragraphs[0] },

@@ -48,7 +48,7 @@ const NAV: NavEntry[] = [
   },
 ];
 
-export function SiteNav() {
+export function SiteNav({ lightBackground = false }: { lightBackground?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const { language, setLanguage } = useLanguage();
   const label = (value: string) => language === "ka" ? value : ({
@@ -81,7 +81,7 @@ export function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
+        scrolled || open || lightBackground
           ? "backdrop-blur-xl bg-white/90 border-b border-line shadow-[0_1px_0_rgba(15,23,42,0.05)]"
           : "bg-white/0 border-b border-white/10"
       }`}

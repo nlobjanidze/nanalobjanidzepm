@@ -41,14 +41,14 @@ function Index() {
     <LanguageProvider>
     <LocalizedMetadata />
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav />
+      <SiteNav lightBackground />
       <main>
+        <TrainingNewsPreview />
         <Hero />
         <CurrentProjects />
         <About />
         <Services />
         <Trainings />
-        <TrainingNewsPreview />
         <Experience />
         <Projects />
         <LeadershipRecognition />
