@@ -4,6 +4,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } fr
 import { LanguageProvider, useLanguage, type Language } from "@/lib/LanguageContext";
 import { articlePaths, articlePhotos, photoAlts, photoCredits, trainingArticle } from "@/lib/training-article";
 import logo from "@/assets/nana-logo.svg";
+import coachingLogo from "@/assets/coaching-up-logo.png";
+import { CurrentProjects } from "./CurrentProjects";
 import { Bullet } from "./Bullet";
 
 export function TrainingArticle({ language }: { language: Language }) {
@@ -89,18 +91,48 @@ function ArticleContent() {
 
 export function TrainingNewsPreview() {
   const { language } = useLanguage();
-  const copy = trainingArticle[language];
-  return <section className="section-y bg-surface" style={{ paddingTop: "128px" }} id="news">
+  const [collaborationOpen, setCollaborationOpen] = useState(false);
+  const hydrated = useHydrated();
+  const en = language === "en";
+  return <section className="section-y bg-surface" id="news" aria-labelledby="news-heading">
+    {!collaborationOpen && <span id="current-projects" aria-hidden="true" />}
     <div className="container-x">
-      <p className="eyebrow">{language === "en" ? "News" : "სიახლეები"}</p>
-      <div className="surface-card mt-5 grid overflow-hidden md:grid-cols-2">
-        <img src={articlePhotos[0]!.url} alt={photoAlts[language][0]} width="1920" height="1280" fetchPriority="high" className="h-auto w-full self-center" />
-        <div className="p-6 md:p-8">
-          <h2 className="heading-sm text-ink">{copy.title}</h2>
-          <p className="mt-4 text-ink-soft leading-relaxed">{copy.paragraphs[0]}</p>
-          <Link to={articlePaths[language]} className="cta-btn mt-6 inline-flex rounded-full bg-mint px-5 py-3 text-sm font-bold text-navy-deep">{language === "en" ? "Read article →" : "წაიკითხე სტატია →"}</Link>
+      <h2 id="news-heading" className="heading-sm text-ink">{en ? "News" : "სიახლეები"}</h2>
+      <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-2">
+        <div className="surface-card grid overflow-hidden sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="flex min-w-0 flex-col items-start p-5">
+            <p className="text-xs font-semibold text-navy-soft">{en ? "Training news" : "ტრენინგების სიახლეები"}</p>
+            <h3 className="mt-3 text-base font-bold leading-snug text-ink">{en ? "Project Management Fundamentals" : "პროექტის მართვის საფუძვლები"}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{en ? "The 24-hour training program for employees of the National Agency of Mineral Resources of Georgia has been successfully completed." : "მინერალური რესურსების ეროვნული სააგენტოს თანამშრომლებისთვის 24-საათიანი სასწავლო პროგრამა წარმატებით დასრულდა."}</p>
+            <Link to={articlePaths[language]} className="cta-btn mt-5 inline-flex rounded-full bg-mint px-4 py-3 text-xs font-bold text-navy-deep">{en ? "Read article →" : "წაიკითხე სტატია →"}</Link>
+          </div>
+          <img src={articlePhotos[0]!.url} alt={photoAlts[language][0]} width="1920" height="1280" loading="lazy" className="h-auto w-full self-center object-contain" />
+        </div>
+        <div className="surface-card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="flex min-h-36 items-center justify-center bg-surface p-5">
+            <div className="flex w-full flex-col items-center gap-4">
+              <img src={logo} alt={en ? "Nana Lobjanidze" : "ნანა ლობჯანიძე"} width="160" height="90" loading="lazy" className="h-auto w-full max-w-40 object-contain" />
+              <span aria-hidden="true" className="text-xl text-mint">×</span>
+              <img src={coachingLogo} alt="Coaching-UP University Georgia" width="372" height="128" loading="lazy" className="h-auto w-full max-w-40 object-contain" />
+            </div>
+          </div>
+          <div className="flex min-w-0 flex-col items-start justify-center p-5">
+            <h3 className="text-base font-bold text-ink">Coaching-UP University Georgia</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{en ? "Independent consulting: structuring educational program operations and establishing a sales department." : "დამოუკიდებელი კონსულტაცია: სასწავლო პროგრამების ოპერაციული პროცესების სტრუქტურირება და გაყიდვების დეპარტამენტის შექმნა."}</p>
+            <button type="button" disabled={!hydrated} onClick={() => setCollaborationOpen(true)} className="cta-btn mt-5 rounded-full bg-mint px-4 py-3 text-xs font-bold text-navy-deep">{en ? "View collaboration →" : "იხილეთ თანამშრომლობა →"}</button>
+          </div>
         </div>
       </div>
     </div>
+    <Dialog open={collaborationOpen} onOpenChange={setCollaborationOpen}>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-2xl p-3 sm:p-5 [&>button]:hidden">
+        <DialogTitle>Coaching-UP University Georgia</DialogTitle>
+        <DialogDescription>Independent Project &amp; Process Management Consultant</DialogDescription>
+        <div className="justify-self-end"><DialogClose className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink">{en ? "Close details ×" : "დახურე დეტალები ×"}</DialogClose></div>
+        <div onClick={(event) => { if ((event.target as HTMLElement).closest('a[href="#contact"]')) setCollaborationOpen(false); }}>
+          <CurrentProjects />
+        </div>
+      </DialogContent>
+    </Dialog>
   </section>;
 }

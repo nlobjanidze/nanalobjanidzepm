@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Hero } from "@/components/site/Hero";
-import { CurrentProjects } from "@/components/site/CurrentProjects";
 import { About } from "@/components/site/About";
 import { Certifications } from "@/components/site/Certifications";
 import { Services } from "@/components/site/Services";
@@ -43,9 +42,8 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav lightBackground />
       <main>
-        <TrainingNewsPreview />
         <Hero />
-        <CurrentProjects />
+        <TrainingNewsPreview />
         <About />
         <Services />
         <Trainings />

@@ -31,4 +31,12 @@ describe("one bilingual training article", () => {
       expect(meta.find((tag) => tag.property === "og:image").content).toBe(meta.find((tag) => tag.name === "twitter:image").content);
     }
   });
+  test("all uploaded photographs resolve independently of the website host", () => {
+    expect(articlePhotos).toHaveLength(7);
+    for (const photo of articlePhotos) {
+      expect(photo.url).toMatch(/^https:\/\/nanalobjanidzepm\.lovable\.app\/__l5e\/assets-v1\/.+\/training-photo-[1-7]\.webp$/);
+      expect(photo.url).not.toContain("id-preview");
+      expect(photo.url).not.toContain("facebook");
+    }
+  });
 });

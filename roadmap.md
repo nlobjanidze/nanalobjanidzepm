@@ -10,3 +10,7 @@
 - [x] Move news directly below navigation and repair bilingual photo lightbox and image delivery.
 - [x] Create and attach animated Apple Messages sharing preview.
 - [ ] Verify preview and publish to check the actual live website.
+
+- [ ] Hero-ს შემდეგ შექმენი კომპაქტური გაერთიანებული სიახლეები და მოხსენი მიმდინარე პროექტების დამოუკიდებელი სექცია.
+- [ ] ქოუჩინგის ბარათს დაუკავშირე მომხმარებლის რეალური აპი.
+- [ ] გადაამოწმე ფოტოების რეალური მიწოდება გამოქვეყნებულ საიტზე.

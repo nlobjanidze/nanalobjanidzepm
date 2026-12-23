@@ -69,7 +69,8 @@ export const trainingArticle = {
 
 export const articlePaths = { ka: "/news/project-management-fundamentals", en: "/en/news/project-management-fundamentals" } as const;
 export const photoCredits = ["https://www.facebook.com/photo?fbid=1224309613590758&set=pcb.1224309663590753", "https://www.facebook.com/photo/?fbid=1206579528697100&set=pcb.1206581635363556"];
-export const articlePhotos = [photo1, photo2, photo3, photo4, photo5, photo6, photo7];
+// The custom-domain host does not serve Lovable's asset path; use the permanent public asset origin on every host.
+export const articlePhotos = [photo1, photo2, photo3, photo4, photo5, photo6, photo7].map((photo) => ({ ...photo, url: "https://nanalobjanidzepm.lovable.app" + photo.url }));
 export const photoAlts = {
   ka: ["პროექტების მართვის ტრენინგის წარდგენა სასწავლო ოთახში", "ტრენინგის მონაწილეები გუნდური სამუშაოს დროს", "ტრენინგის მონაწილე სასწავლო სესიაზე", "სერტიფიკატის გადაცემა ტრენინგის მონაწილეს", "ღონისძიების მონაწილე გარემოსდაცვითი ინფორმაციისა და განათლების ცენტრში", "ტრენინგის მონაწილე სერტიფიკატის გადაცემისას", "ტრენინგის მონაწილეები საკონფერენციო მაგიდასთან"],
   en: ["Project management training presentation in the classroom", "Training participants during a team activity", "A training participant during a learning session", "Certificate presentation to a training participant", "Event participant at the Environmental Information and Education Centre", "Training participant receiving a certificate", "Training participants around a conference table"],
