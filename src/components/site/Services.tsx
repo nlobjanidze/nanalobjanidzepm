@@ -276,56 +276,7 @@ const CATEGORIES: Category[] = [
       },
     ],
   },
-  {
-    num: "04",
-    key: "grants",
-    tag: "Grant Management & Grantmaking Systems",
-    title: "გრანტების მართვა და გრანტების გაცემა",
-    audience: "NGO-ები, საჯარო და კერძო სტრუქტურები, საერთაშორისო ორგანიზაციები, ფონდები.",
-    accent: "deep",
-    subs: [
-      {
-        code: "A",
-        title: "გრანტების მიღება და მართვა",
-        includes: [
-          "Grant Proposal Writing (EU / UNDP / GIZ / Embassy programs)",
-          "Donor requirements ანალიზი და alignment",
-          "Budget structuring და justification",
-          "Implementation plan და timeline",
-          "Compliance & eligibility check",
-          "Monitoring & Evaluation (M&E) framework",
-          "Reporting system (narrative + financial)",
-          "Sub-grant management",
-        ],
-        outcomes: [
-          "ძლიერი, კონკურენტული განაცხადები",
-          "დონორული მოთხოვნების სრული შესაბამისობა",
-          "გამართული პროექტის შესრულება და ანგარიშგება",
-        ],
-        price: "800–2,000 ₾ (application) · 500–1,000 ₾ / თვე (management)",
-      },
-      {
-        code: "B",
-        title: "გრანტების გაცემა და გრანტ-სისტემის შექმნა (Grantmaking Systems)",
-        includes: [
-          "გრანტების პროგრამის დიზაინი (Grant Program Design)",
-          "შეფასების კრიტერიუმების შექმნა (Evaluation Framework)",
-          "აპლიკაციის პროცესის სტრუქტურირება",
-          "შერჩევის კომიტეტებისა და პროცესების აწყობა",
-          "კონტრაქტებისა და compliance framework-ის შექმნა",
-          "Disbursement (ფინანსების გაცემის) პროცესი",
-          "Monitoring & Reporting სისტემის დიზაინი",
-          "Impact measurement (შედეგების გაზომვა)",
-        ],
-        outcomes: [
-          "ორგანიზაციას აქვს საკუთარი გრანტების სისტემა",
-          "გამჭვირვალე და სტანდარტიზებული შერჩევის პროცესი",
-          "კონტროლირებადი ფინანსური და შედეგობრივი მართვა",
-        ],
-        price: "1,000–2,500 ₾ (პროექტის მიხედვით)",
-      },
-    ],
-  },
+
 ];
 
 
@@ -361,14 +312,7 @@ const EN_CATEGORIES: Pick<Category, "title" | "audience" | "subs">[] = [
       { code: "D", title: "Organizational performance improvement program", includes: ["Organizational process assessment", "Team structure review", "Workflow redesign", "Communication system design", "KPI and accountability framework", "Improving project delivery systems", "Coaching for managers"], outcomes: ["A more integrated operating system", "Improved delivery quality", "More effective and scalable teams"], price: "1,000–2,500 GEL / month" },
     ],
   },
-  {
-    title: "Grant management and grantmaking systems",
-    audience: "NGOs, public and private organizations, international organizations and foundations.",
-    subs: [
-      { code: "A", title: "Grant acquisition and management", includes: ["Grant proposal writing (EU / UNDP / GIZ / embassy programs)", "Donor requirements analysis and alignment", "Budget structuring and justification", "Implementation plan and timeline", "Compliance and eligibility checks", "Monitoring and evaluation (M&E) framework", "Narrative and financial reporting", "Subgrant management"], outcomes: ["Strong, competitive proposals", "Alignment with donor requirements", "Reliable implementation and reporting"], price: "800–2,000 GEL (application) · 500–1,000 GEL / month (management)" },
-      { code: "B", title: "Grantmaking program and system design", includes: ["Grant program design", "Evaluation criteria and framework", "Application process design", "Selection committees and procedures", "Contracts and compliance framework", "Disbursement process", "Monitoring and reporting system", "Impact measurement"], outcomes: ["An in-house grantmaking system", "Transparent, standardized selection", "Controlled financial and results management"], price: "1,000–2,500 GEL (depending on project scope)" },
-    ],
-  },
+
 ];
 
 const EN_PROBLEMS = [
@@ -415,7 +359,7 @@ export function Services() {
               {en ? <>My approach - <span className="text-navy">structure, delivery and results</span></> : <>ჩვენი მიდგომა - <span className="text-navy">სისტემა, შესრულება, შედეგი</span></>}
             </h2>
             <p className="mt-4 text-ink-soft text-base md:text-lg">
-              {en ? "I go beyond advice: I build systems, support delivery and focus on measurable outcomes across four service areas for businesses, NGOs and the public sector." : "ჩვენ არ ვაკეთებთ უბრალოდ კონსულტაციას - ვაშენებთ სისტემას, ვმართავთ შესრულებას და ვქმნით შედეგს. ოთხი ფოკუსირებული მიმართულება ბიზნესის, NGO-სა და საჯარო სექტორისთვის."}
+              {en ? "I go beyond advice: I build systems, support delivery and focus on measurable outcomes across three service areas for businesses, NGOs and the public sector." : "ჩვენ არ ვაკეთებთ უბრალოდ კონსულტაციას - ვაშენებთ სისტემას, ვმართავთ შესრულებას და ვქმნით შედეგს. სამი ფოკუსირებული მიმართულება ბიზნესის, NGO-სა და საჯარო სექტორისთვის."}
             </p>
           </div>
           <a
