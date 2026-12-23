@@ -1092,17 +1092,17 @@ export function Trainings() {
           <p className="mt-3 text-ink-soft text-base md:text-lg">
             {en ? "Format: online (Google Meet / MS Teams / Zoom) or in person in Tbilisi. Delivery in other regions can be arranged. Training language: Georgian; English delivery can be discussed upon request." : "ფორმატი: ონლაინ (Google Meet / MS Teams / Zoom) ან ფიზიკურად (თბილისი). რეგიონებში ჩატარება შესაძლებელია წინასწარი შეთანხმებით. ენა: ქართული."}
           </p>
-          <div className="mt-6 rounded-2xl border p-5 md:p-6" style={{ borderColor: "var(--line)", background: "white" }}>
-            <h3 className="text-sm font-black tracking-[0.18em] uppercase" style={{ color: "var(--navy-deep)" }}>
+          <div className="mt-6 rounded-2xl border p-5 md:p-6" style={{ borderColor: "var(--line)", background: "var(--surface-2)", color: "var(--ink)" }}>
+            <h3 className="text-sm font-black tracking-[0.18em] uppercase" style={{ color: "var(--ink)" }}>
               {en ? "LEARNING MATERIALS & RESOURCES" : "სასწავლო მასალები და რესურსები"}
             </h3>
-            <p className="mt-3 text-sm md:text-base text-ink-soft leading-relaxed">
+            <p className="mt-3 text-sm md:text-base text-ink leading-relaxed">
               {en ? "Programmes are based on international professional standards, modern methodologies and practical approaches. Learning combines trainer-developed materials, professional resources and examples drawn from real work environments." : "სასწავლო პროგრამა ეფუძნება საერთაშორისო პროფესიულ სტანდარტებს, თანამედროვე მეთოდოლოგიებსა და პრაქტიკულ მიდგომებს. სასწავლო პროცესში გამოყენებულია ტრენერის მიერ მომზადებული მასალები, პროფესიული რესურსები და რეალურ სამუშაო გარემოზე დაფუძნებული პრაქტიკული მაგალითები."}
             </p>
-            <p className="mt-3 text-sm md:text-base text-ink-soft leading-relaxed">
+            <p className="mt-3 text-sm md:text-base text-ink leading-relaxed">
               {en ? "Participants receive:" : "მონაწილეები მიიღებენ:"}
             </p>
-            <ul className="mt-2 space-y-2 text-sm md:text-base text-ink-soft leading-relaxed list-disc pl-5">
+            <ul className="mt-2 space-y-2 text-sm md:text-base text-ink leading-relaxed list-disc pl-5">
               <li>{en ? "Structured lecture and learning materials prepared by the trainer" : "ტრენერის მიერ მომზადებულ სტრუქტურირებულ სალექციო და სასწავლო მასალებს;"}</li>
               <li>{en ? "Additional professional resources, useful links and digital learning materials" : "დამატებით პროფესიულ რესურსებს, სასარგებლო ბმულებსა და ელექტრონულ სასწავლო მასალებს;"}</li>
               <li>{en ? "Georgian and international case studies based on real practice" : "რეალურ პრაქტიკაზე დაფუძნებულ ქართულ და საერთაშორისო Case Study-ებს;"}</li>
@@ -1110,7 +1110,7 @@ export function Trainings() {
               <li>{en ? "Individual and group practical exercises" : "ინდივიდუალურ და ჯგუფურ პრაქტიკულ სავარჯიშოებს;"}</li>
               <li>{en ? "Practical assignments that support applying new knowledge at work" : "პრაქტიკულ დავალებებს, რომლებიც ხელს უწყობს მიღებული ცოდნის რეალურ სამუშაო გარემოში გამოყენებას."}</li>
             </ul>
-            <p className="mt-4 text-sm md:text-base text-ink-soft leading-relaxed">
+            <p className="mt-4 text-sm md:text-base text-ink leading-relaxed">
               {en ? "Learning materials and resources are selected to match programme goals and participants’ practical needs, making the learning experience relevant, modern and directly applicable to work." : "სასწავლო მასალები და რესურსები შერჩეულია პროგრამის მიზნებისა და მონაწილეთა პრაქტიკული საჭიროებების შესაბამისად, რათა სწავლის პროცესი იყოს პრაქტიკული, თანამედროვე და უშუალოდ სამუშაოზე ორიენტირებული."}
             </p>
           </div>
