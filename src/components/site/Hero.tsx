@@ -52,6 +52,9 @@ export function Hero() {
           />
         </div>
 
+        {/* Dark-mode overlay for readable hero copy while preserving the portrait */}
+        <div className="dark-hero-overlay absolute inset-0 z-[1] pointer-events-none" aria-hidden="true" />
+
         {/* Soft mint wash - mobile/tablet only */}
         <div
           className="lg:hidden absolute inset-0 -z-0 overflow-hidden pointer-events-none"
@@ -220,7 +223,7 @@ export function Hero() {
           {stats.map((s) => (
             <div
               key={s.v}
-              className="text-center px-5 py-6 rounded-2xl transition-all hover:-translate-y-0.5 bg-white"
+              className="surface-card text-center px-5 py-6 rounded-2xl transition-all hover:-translate-y-0.5 bg-white"
               style={{
                 border: "1px solid var(--line)",
                 boxShadow: "var(--shadow-soft)",
