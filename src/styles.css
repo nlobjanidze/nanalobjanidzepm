@@ -313,3 +313,107 @@ header {
   .surface-card::after { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+
+/* Dark mode contrast and richer brand gradients */
+.dark .text-navy-deep,
+.dark .text-ink,
+.dark .text-foreground {
+  color: #EAF6FF !important;
+}
+.dark .text-navy-soft,
+.dark .text-ink-soft {
+  color: #B8D2E5 !important;
+}
+.dark header,
+.dark header.bg-white\/90,
+.dark header.bg-white\/0 {
+  background: rgba(7, 24, 39, 0.94) !important;
+  border-color: rgba(135, 206, 235, 0.2) !important;
+}
+.dark header a,
+.dark header button {
+  color: #DCECF7;
+}
+.dark header a:hover,
+.dark header button:hover {
+  color: #17E3B2;
+}
+.dark header img {
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.25));
+}
+
+/* Hero: preserve the portrait, but give the copy a deep, readable backdrop */
+.dark #top {
+  background: #071827 !important;
+}
+.dark #top > div:first-of-type {
+  isolation: isolate;
+}
+.dark #top > div:first-of-type > div[aria-hidden="true"]:first-child img {
+  filter: brightness(.43) saturate(.88);
+}
+.dark #top > div:first-of-type::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(23,227,178,.22), transparent 42%),
+    radial-gradient(ellipse at 58% 100%, rgba(20,93,160,.34), transparent 52%),
+    linear-gradient(105deg, rgba(7,24,39,.96) 0%, rgba(7,24,39,.88) 43%, rgba(7,24,39,.18) 78%, rgba(7,24,39,.08) 100%);
+}
+.dark #top > div:first-of-type .container-x {
+  z-index: 2;
+}
+.dark #top h1,
+.dark #top p,
+.dark #top li,
+.dark #top .text-navy-deep,
+.dark #top .text-navy-soft {
+  color: #EAF6FF !important;
+}
+.dark #top .text-navy-soft {
+  color: #9EC9E3 !important;
+}
+.dark #top .border-line {
+  border-color: rgba(135,206,235,.35) !important;
+}
+.dark #top .bg-white {
+  background: #0D2A40 !important;
+}
+
+/* More visible animated gradient borders on cards */
+.surface-card {
+  overflow: hidden;
+  border-color: rgba(20,93,160,.22);
+}
+.surface-card::after {
+  inset: 0;
+  padding: 2px;
+  opacity: .88;
+  background: conic-gradient(
+    from var(--brand-border-angle),
+    #17E3B2 0deg,
+    rgba(135,206,235,.95) 90deg,
+    #145DA0 180deg,
+    rgba(23,227,178,.8) 270deg,
+    #17E3B2 360deg
+  );
+}
+.dark .surface-card {
+  border-color: rgba(135,206,235,.28);
+  box-shadow: 0 12px 34px -18px rgba(0,0,0,.7), 0 0 24px rgba(23,227,178,.06);
+}
+.dark .surface-card::after {
+  opacity: 1;
+  background: conic-gradient(
+    from var(--brand-border-angle),
+    #17E3B2 0deg,
+    #87CEEB 90deg,
+    #145DA0 180deg,
+    #17E3B2 270deg,
+    #87CEEB 360deg
+  );
+}
