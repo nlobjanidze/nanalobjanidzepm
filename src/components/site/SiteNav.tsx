@@ -69,8 +69,8 @@ export function SiteNav() {
       return next;
     });
   };
-  const themeLabel = darkMode ? (language === "ka" ? "ღია რეჟიმი" : "Light mode") : (language === "ka" ? "მუქი რეჟიმი" : "Dark mode");
   const { language, setLanguage } = useLanguage();
+  const themeLabel = darkMode ? (language === "ka" ? "ღია რეჟიმი" : "Light mode") : (language === "ka" ? "მუქი რეჟიმი" : "Dark mode");
   const label = (value: string) => language === "ka" ? value : ({
     "მიმდინარე პროექტები": "Current Projects", "შესახებ": "About",
     "სერვისები": "Services", "პროექტების მართვა": "Project Management",
