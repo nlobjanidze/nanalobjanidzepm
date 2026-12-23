@@ -607,3 +607,38 @@ html.dark .surface-card[style*="background: var(--gradient-hero)"] [style*="colo
 html.dark .surface-card[style*="background: var(--gradient-hero)"] .text-navy {
   color: #8CC8E6 !important;
 }
+
+/* Site-wide dark-mode text contrast: convert remaining inline deep-navy text
+   to a readable light tone, while preserving dark lettering on mint accents. */
+html.dark [style*="color: var(--navy-deep)"] {
+  color: #E7F2FA !important;
+}
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background-color: var(--mint-soft)"]
+),
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background-color: var(--mint-soft)"]
+) * {
+  color: #0E3D6B !important;
+}
+/* Deep-navy utility text should also remain dark when placed on mint badges. */
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background-color: var(--mint-soft)"]
+) [class~="text-navy-deep"],
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background-color: var(--mint-soft)"]
+)[class~="text-navy-deep"] {
+  color: #0E3D6B !important;
+}
