@@ -417,3 +417,49 @@ header {
     #87CEEB 360deg
   );
 }
+
+
+/* Explicit dark-mode hero treatment: targets the actual Hero DOM structure */
+.dark-hero-overlay {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+html.dark .dark-hero-overlay {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(23,227,178,.24), transparent 38%),
+    radial-gradient(ellipse at 55% 95%, rgba(20,93,160,.42), transparent 55%),
+    linear-gradient(100deg, rgba(5,20,34,.97) 0%, rgba(7,24,39,.91) 46%, rgba(7,24,39,.50) 72%, rgba(7,24,39,.18) 100%);
+}
+html.dark #top h1,
+html.dark #top p,
+html.dark #top li,
+html.dark #top span,
+html.dark #top a:not([style]) {
+  color: #EAF6FF;
+}
+html.dark #top h1 { color: #F4FAFF !important; }
+html.dark #top p,
+html.dark #top li { color: #C7DCEB !important; }
+html.dark #top .text-navy-soft { color: #8CC8E6 !important; }
+html.dark #top .surface-card {
+  background: #0D2438 !important;
+  border-color: rgba(135,206,235,.35) !important;
+}
+html.dark #top .surface-card dd { color: #C7DCEB !important; }
+
+/* Make the rotating brand outline visible on actual card surfaces */
+.surface-card::after {
+  inset: 0;
+  padding: 2px;
+  opacity: .95;
+  background: conic-gradient(
+    from var(--brand-border-angle),
+    #17E3B2 0deg,
+    #87CEEB 90deg,
+    #145DA0 180deg,
+    #17E3B2 270deg,
+    #87CEEB 360deg
+  );
+}
+html.dark .surface-card::after { opacity: 1; }
