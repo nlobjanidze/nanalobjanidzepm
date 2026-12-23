@@ -417,3 +417,127 @@ header {
     #87CEEB 360deg
   );
 }
+
+
+/* Explicit dark-mode hero treatment: targets the actual Hero DOM structure */
+.dark-hero-overlay {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+html.dark .dark-hero-overlay {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(23,227,178,.24), transparent 38%),
+    radial-gradient(ellipse at 55% 95%, rgba(20,93,160,.42), transparent 55%),
+    linear-gradient(100deg, rgba(5,20,34,.97) 0%, rgba(7,24,39,.91) 46%, rgba(7,24,39,.50) 72%, rgba(7,24,39,.18) 100%);
+}
+html.dark #top h1,
+html.dark #top p,
+html.dark #top li,
+html.dark #top span,
+html.dark #top a:not([style]) {
+  color: #EAF6FF;
+}
+html.dark #top h1 { color: #F4FAFF !important; }
+html.dark #top p,
+html.dark #top li { color: #C7DCEB !important; }
+html.dark #top .text-navy-soft { color: #8CC8E6 !important; }
+html.dark #top .surface-card {
+  background: #0D2438 !important;
+  border-color: rgba(135,206,235,.35) !important;
+}
+html.dark #top .surface-card dd { color: #C7DCEB !important; }
+
+/* Make the rotating brand outline visible on actual card surfaces */
+.surface-card::after {
+  inset: 0;
+  padding: 2px;
+  opacity: .95;
+  background: conic-gradient(
+    from var(--brand-border-angle),
+    #17E3B2 0deg,
+    #87CEEB 90deg,
+    #145DA0 180deg,
+    #17E3B2 270deg,
+    #87CEEB 360deg
+  );
+}
+html.dark .surface-card::after { opacity: 1; }
+
+
+/* Site-wide dark theme: shared tokens plus legacy utility-class coverage */
+html.dark {
+  color-scheme: dark;
+  background: #071827;
+}
+html.dark body,
+html.dark main,
+html.dark #root {
+  background-color: #071827;
+  color: #E7F2FA;
+}
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .bg-surface,
+html.dark .bg-surface-2,
+html.dark .bg-background {
+  background-color: #0B2032 !important;
+}
+html.dark .bg-white\/0 { background-color: transparent !important; }
+html.dark [class~="text-ink"],
+html.dark [class~="text-navy-deep"],
+html.dark [class~="text-foreground"],
+html.dark [class~="text-slate-900"],
+html.dark [class~="text-gray-900"],
+html.dark [class~="text-gray-800"] {
+  color: #E7F2FA !important;
+}
+html.dark [class~="text-ink-soft"],
+html.dark [class~="text-navy-soft"],
+html.dark [class~="text-muted-foreground"],
+html.dark [class~="text-slate-600"],
+html.dark [class~="text-slate-700"],
+html.dark [class~="text-gray-600"],
+html.dark [class~="text-gray-700"] {
+  color: #B8CDDC !important;
+}
+html.dark [class~="border-line"],
+html.dark [class~="border-border"],
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-gray-200"] {
+  border-color: rgba(135,206,235,.22) !important;
+}
+html.dark .surface-card,
+html.dark .surface-soft,
+html.dark [class~="bg-card"] {
+  background-color: #0D2438 !important;
+  color: #E7F2FA;
+  border-color: rgba(135,206,235,.24) !important;
+}
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #102A40;
+  color: #E7F2FA;
+  border-color: rgba(135,206,235,.3);
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #91AFC3; }
+html.dark a:hover { color: #17E3B2; }
+html.dark footer { background-color: #061522; color: #DCEAF4; }
+html.dark .eyebrow { color: #8CC8E6; }
+
+/* Keep Nana's portrait bright and natural; place contrast only behind the copy. */
+html.dark #top > div:first-of-type > div[aria-hidden="true"]:first-child img {
+  filter: none !important;
+}
+html.dark #top > div:first-of-type::after { display: none !important; }
+html.dark #top .dark-hero-overlay {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 7% 8%, rgba(23,227,178,.16), transparent 42%),
+    linear-gradient(90deg, rgba(5,20,34,.97) 0%, rgba(7,24,39,.92) 38%, rgba(7,24,39,.76) 53%, rgba(7,24,39,.18) 72%, transparent 84%);
+}
+html.dark #top .dark-hero-overlay ~ .container-x { position: relative; z-index: 2; }
+html.dark #top .surface-card { background: #0D2438 !important; }
