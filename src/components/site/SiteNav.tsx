@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import logo from "@/assets/nana-logo.svg";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -50,7 +51,26 @@ const NAV: NavEntry[] = [
 
 export function SiteNav({ lightBackground = false }: { lightBackground?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const enabled = window.localStorage.getItem("nana-site-theme") === "dark";
+    setDarkMode(enabled);
+    document.documentElement.classList.toggle("dark", enabled);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", enabled ? "#071827" : "#17E3B2");
+  }, []);
+
+  const toggleTheme = () => {
+    setDarkMode((current) => {
+      const next = !current;
+      document.documentElement.classList.toggle("dark", next);
+      window.localStorage.setItem("nana-site-theme", next ? "dark" : "light");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next ? "#071827" : "#17E3B2");
+      return next;
+    });
+  };
   const { language, setLanguage } = useLanguage();
+  const themeLabel = darkMode ? (language === "ka" ? "ღია რეჟიმი" : "Light mode") : (language === "ka" ? "მუქი რეჟიმი" : "Dark mode");
   const label = (value: string) => language === "ka" ? value : ({
     "მიმდინარე პროექტები": "Current Projects", "შესახებ": "About",
     "სერვისები": "Services", "პროექტების მართვა": "Project Management",
@@ -179,6 +199,16 @@ export function SiteNav({ lightBackground = false }: { lightBackground?: boolean
 
         </div>
 
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={themeLabel}
+          title={themeLabel}
+          className="hidden lg:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink-soft transition-all hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
+
         {/* Consultation Button */}
         <a
           href="#contact"
@@ -290,6 +320,15 @@ export function SiteNav({ lightBackground = false }: { lightBackground?: boolean
               </button>
 
             </div>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="mt-3 inline-flex items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+            >
+              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+              {themeLabel}
+            </button>
 
             {/* Mobile Consultation Button */}
             <a
