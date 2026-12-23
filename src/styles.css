@@ -589,3 +589,21 @@ html.dark .surface-card h3,
 html.dark .surface-card h4 {
   color: #EAF6FF;
 }
+
+/* Final dark-mode fixes for the learning resources panel and gradient cards.
+   Keep dark navy copy readable without changing dark text on mint buttons/badges. */
+html.dark #trainings [style*="background: var(--surface-2)"] {
+  background: #102A40 !important;
+  color: #E7F2FA !important;
+  border-color: rgba(135, 206, 235, 0.24) !important;
+}
+html.dark #trainings [style*="background: var(--surface-2)"] :is(h1, h2, h3, h4, p, li, strong, span) {
+  color: #E7F2FA !important;
+}
+html.dark .surface-card[style*="background: var(--gradient-hero)"] [style*="color: var(--navy-deep)"] {
+  color: #E7F2FA !important;
+}
+html.dark .surface-card[style*="background: var(--gradient-hero)"] [style*="color: var(--navy)"],
+html.dark .surface-card[style*="background: var(--gradient-hero)"] .text-navy {
+  color: #8CC8E6 !important;
+}
