@@ -541,3 +541,51 @@ html.dark #top .dark-hero-overlay {
 }
 html.dark #top .dark-hero-overlay ~ .container-x { position: relative; z-index: 2; }
 html.dark #top .surface-card { background: #0D2438 !important; }
+
+
+/* Dark-mode contrast audit: brand-blue text on dark/blue surfaces */
+html.dark .text-navy,
+html.dark [style*="color: var(--navy)"],
+html.dark [style*="color: var(--navy-soft)"] {
+  color: #8CC8E6 !important;
+}
+
+/* On solid brand-blue panels, all ordinary copy must switch to white.
+   Mint accents and explicitly white text retain their intended colors. */
+html.dark :is(
+  [class~="bg-navy"],
+  [class~="bg-navy-deep"],
+  [style*="background: var(--navy)"],
+  [style*="background: var(--navy-deep)"],
+  [style*="background-color: var(--navy)"],
+  [style*="background-color: var(--navy-deep)"]
+) {
+  color: #FFFFFF !important;
+}
+html.dark :is(
+  [class~="bg-navy"],
+  [class~="bg-navy-deep"],
+  [style*="background: var(--navy)"],
+  [style*="background: var(--navy-deep)"],
+  [style*="background-color: var(--navy)"],
+  [style*="background-color: var(--navy-deep)"]
+) :is(
+  h1, h2, h3, h4, p, li, label, small, strong, dt, dd,
+  .text-navy, .text-navy-deep, .text-navy-soft,
+  .text-ink, .text-ink-soft, .text-foreground, .text-muted-foreground,
+  [style*="color: var(--navy)"],
+  [style*="color: var(--navy-deep)"],
+  [style*="color: var(--navy-soft)"],
+  [style*="color: var(--ink)"],
+  [style*="color: var(--ink-soft)"]
+) {
+  color: #FFFFFF !important;
+}
+
+/* Ensure headings and muted copy stay readable on theme-colored cards. */
+html.dark .surface-card h1,
+html.dark .surface-card h2,
+html.dark .surface-card h3,
+html.dark .surface-card h4 {
+  color: #EAF6FF;
+}
