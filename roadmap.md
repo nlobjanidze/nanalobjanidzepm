@@ -7,10 +7,11 @@
 - [x] დაამატე დოკუმენტის სრული ორენოვანი სტატია, ფოტოები და კორპორატიული ტრენინგების ბმული.
 - [x] გადაამოწმე ენის გადართვა, მეტამონაცემები და ეკრანის სხვადასხვა ზომა.
 
-- [x] Move news directly below navigation and repair bilingual photo lightbox and image delivery.
+- [x] Repair bilingual photo lightbox and image delivery; final news placement is after Hero.
 - [x] Create and attach animated Apple Messages sharing preview.
-- [ ] Verify preview and publish to check the actual live website.
+- [x] Verify preview and actual custom-domain website: homepage, collaboration, bilingual galleries and animated media.
 
-- [ ] Hero-ს შემდეგ შექმენი კომპაქტური გაერთიანებული სიახლეები და მოხსენი მიმდინარე პროექტების დამოუკიდებელი სექცია.
-- [ ] ქოუჩინგის ბარათს დაუკავშირე მომხმარებლის რეალური აპი.
-- [ ] გადაამოწმე ფოტოების რეალური მიწოდება გამოქვეყნებულ საიტზე.
+- [x] Hero-ს შემდეგ შექმენი კომპაქტური გაერთიანებული სიახლეები და მოხსენი მიმდინარე პროექტების დამოუკიდებელი სექცია.
+- [x] მომხმარებლის დაზუსტების მიხედვით ქოუჩინგის ბარათს დაუკავშირე არსებული Coaching-UP თანამშრომლობის ორივე პროექტი, არა ცალკე აპი.
+- [x] გადაამოწმე ფოტოების რეალური მიწოდება nanalobjanidze.ge-ზე ორივე ენაზე.
+- [ ] განაახლე და გადაამოწმე Lovable-ის გამოქვეყნებული საიტი ბოლო შენახული ცვლილებებით.
