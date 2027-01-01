@@ -642,3 +642,95 @@ html.dark :is(
 )[class~="text-navy-deep"] {
   color: #0E3D6B !important;
 }
+
+
+/* Final systematic dark-mode text contrast rules.
+   Scoped to dark mode only; light mode remains untouched. */
+html.dark :is(
+  [class~="text-navy-deep"],
+  [class~="text-navy"],
+  [class~="text-ink"],
+  [class~="text-slate-950"],
+  [class~="text-slate-900"],
+  [class~="text-slate-800"],
+  [class~="text-gray-950"],
+  [class~="text-gray-900"],
+  [class~="text-gray-800"],
+  [class~="text-blue-950"],
+  [class~="text-blue-900"],
+  [class~="text-blue-800"]
+) {
+  color: #E7F2FA !important;
+}
+
+html.dark :is(
+  [class~="text-navy-soft"],
+  [class~="text-ink-soft"],
+  [class~="text-muted-foreground"],
+  [class~="text-slate-700"],
+  [class~="text-slate-600"],
+  [class~="text-gray-700"],
+  [class~="text-gray-600"],
+  [class~="text-blue-700"],
+  [class~="text-blue-600"]
+) {
+  color: #B8CDDC !important;
+}
+
+/* Match React inline styles whether the browser serializes spaces or not. */
+html.dark [style*="color:"][style*="navy-deep"],
+html.dark [style*="color:"][style*="var(--ink)"] {
+  color: #E7F2FA !important;
+}
+html.dark [style*="color:"][style*="navy-soft"],
+html.dark [style*="color:"][style*="ink-soft"] {
+  color: #B8CDDC !important;
+}
+
+/* Mint surfaces intentionally retain dark navy lettering for contrast. */
+html.dark :is(
+  .bg-mint,
+  .bg-mint-soft,
+  .bg-primary,
+  [style*="background:"][style*="var(--mint)"],
+  [style*="background-color:"][style*="var(--mint)"]
+),
+html.dark :is(
+  .bg-mint,
+  .bg-mint-soft,
+  .bg-primary,
+  [style*="background:"][style*="var(--mint)"],
+  [style*="background-color:"][style*="var(--mint)"]
+) * {
+  color: #0E3D6B !important;
+}
+
+/* Solid navy/blue panels use white copy, including nested headings and labels. */
+html.dark :is(
+  .bg-navy,
+  .bg-navy-deep,
+  .bg-blue-900,
+  .bg-blue-800,
+  [style*="background:"][style*="var(--navy)"],
+  [style*="background-color:"][style*="var(--navy)"]
+),
+html.dark :is(
+  .bg-navy,
+  .bg-navy-deep,
+  .bg-blue-900,
+  .bg-blue-800,
+  [style*="background:"][style*="var(--navy)"],
+  [style*="background-color:"][style*="var(--navy)"]
+) :is(h1, h2, h3, h4, p, li, label, small, strong, span, dt, dd) {
+  color: #FFFFFF !important;
+}
+
+/* Form controls must remain readable and consistent in dark mode. */
+html.dark :is(input, textarea, select) {
+  background-color: #102A40 !important;
+  color: #E7F2FA !important;
+  border-color: rgba(135, 206, 235, 0.3) !important;
+}
+html.dark :is(input, textarea, select)::placeholder {
+  color: #91AFC3 !important;
+}
