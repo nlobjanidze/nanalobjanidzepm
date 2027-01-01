@@ -1,4 +1,5 @@
 import { useLanguage } from "@/lib/LanguageContext";
+import { orderCertificates } from "@/lib/certificate-order";
 import pmpBadge from "@/assets/pmp-badge.jpeg";
 
 const PMI = [
@@ -32,7 +33,7 @@ const EDUCATION = [
   { name: "ბიზნეს ადმინისტრირება და ფინანსები - ბაკალავრი", issuer: "Gori State Teaching University", year: "2007–2011" },
 ];
 
-const ALL_CERTS = [...PMI, ...PROFESSIONAL];
+const ALL_CERTS = orderCertificates([...PMI, ...PROFESSIONAL]);
 const EDUCATION_EN = [
   { name: "MA in International Business Management", issuer: "Caucasus International University", year: "2025 – Present" },
   { name: "BA in Business Administration and Finance", issuer: "Gori State Teaching University", year: "2007–2011" },
