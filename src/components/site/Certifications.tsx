@@ -145,7 +145,10 @@ export function Certifications() {
             </span>
             <h3 className="font-extrabold text-lg md:text-xl text-ink">{english ? "Certifications and Professional Development" : "სერტიფიკატები და პროფესიული განვითარება"}</h3>
           </div>
-          <ul className="mt-5 grid md:grid-cols-2 gap-4 items-stretch">
+          <ul
+            className="mt-5 grid md:grid-cols-2 md:grid-flow-col gap-4 items-stretch md:grid-rows-[repeat(var(--certificate-rows),auto)]"
+            style={{ "--certificate-rows": Math.ceil(certifications.length / 2) } as React.CSSProperties}
+          >
             {certifications.map((i) => (
               <CertItem key={i.name} i={i} english={english} />
             ))}
