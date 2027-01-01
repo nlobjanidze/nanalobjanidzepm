@@ -30,7 +30,7 @@ export function About() {
           <div>
             <div className="space-y-5 text-ink-soft text-base md:text-[17px] leading-[1.75]">
               <p>
-                {en ? "I am Nana Lobjanidze, a PMP®-certified project management professional, consultant, trainer and mentor. I bring extensive experience in managing projects, teams and strategic initiatives across the private, public and international sectors." : "მე ვარ ნანა ლობჯანიძე - PMP® სერტიფიცირებული პროექტების მენეჯერი, კონსულტანტი, ტრენერი და მენტორი. მრავალწლიანი გამოცდილება მაქვს პროექტების, გუნდებისა და სტრატეგიული ინიციატივების მართვაში - როგორც კერძო, ისე საჯარო და საერთაშორისო სექტორში."}
+                {en ? "I am Nana Lobjanidze, a PMP®-certified project manager, trainer, mentor and coach. I bring extensive experience in managing projects, teams and strategic initiatives across the private, public and international sectors." : "მე ვარ ნანა ლობჯანიძე - PMP® სერტიფიცირებული პროექტების მენეჯერი, ტრენერი, მენტორი და ქოუჩი. მრავალწლიანი გამოცდილება მაქვს პროექტების, გუნდებისა და სტრატეგიული ინიციატივების მართვაში - როგორც კერძო, ისე საჯარო და საერთაშორისო სექტორში."}
               </p>
               <div>
                 <h3 className="text-[0.72rem] font-extrabold uppercase tracking-[0.22em] text-navy-soft">{en ? "APPROACH" : "მიდგომა"}</h3>

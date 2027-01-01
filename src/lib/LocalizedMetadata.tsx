@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { useLanguage } from "./LanguageContext";
 
-const metadata = {
+export const homepageMetadata = {
   ka: {
-    title: "პროექტების მართვის ტრენინგები და კონსულტაცია | ნანა ლობჯანიძე",
-    description: "PMP® სერტიფიცირებული პროექტების მართვის კონსულტანტი და ტრენერი საქართველოში. კორპორაციული ტრენინგები, პროექტების მართვის კონსულტაცია და მენტორინგი.",
+    title: "ნანა ლობჯანიძე | PMP® პროექტების მენეჯერი · ტრენერი · ქოუჩი",
+    description: "PMP® სერტიფიცირებული პროექტების მენეჯერი, ტრენერი, მენტორი და ქოუჩი საქართველოში. პროექტების მართვა, კორპორაციული ტრენინგები, მენტორინგი და ქოუჩინგი.",
   },
   en: {
-    title: "Project Management Training & Consulting in Georgia | Nana Lobjanidze",
-    description: "PMP®-certified project management consultant and corporate trainer in Georgia. Project management workshops, consulting and professional mentoring.",
+    title: "Nana Lobjanidze | PMP® Certified Project Manager · Trainer · Coach",
+    description: "PMP®-certified project manager, trainer, mentor and coach in Georgia. Project management services, corporate training, professional mentoring and coaching.",
   },
 } as const;
 
@@ -19,7 +19,7 @@ const metadata = {
 export function LocalizedMetadata() {
   const { language } = useLanguage();
   useEffect(() => {
-    const copy = metadata[language];
+    const copy = homepageMetadata[language];
     document.title = copy.title;
     const update = (selector: string, content: string) => {
       const el = document.querySelector<HTMLMetaElement>(selector);

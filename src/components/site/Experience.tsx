@@ -241,7 +241,7 @@ export function Experience() {
             {english ? "10+ Years of " : "10+ წელი - "}<span className="text-navy">{english ? "Leading Projects, Programs and Teams" : "პროექტების, პროგრამების და გუნდების ხელმძღვანელობა"}</span>
           </h2>
           <p className="mt-4 text-ink-soft leading-relaxed">
-            {english ? "Practical experience across public, private, education and professional organizations, from international donor-funded projects to operational leadership in banking. My training and consulting services are grounded in this real-world experience." : "მრავალწლიანი პრაქტიკული გამოცდილება საჯარო, კერძო, საგანმანათლებლო და პროფესიულ ორგანიზაციებში - საერთაშორისო დონორების პროექტებიდან საბანკო სექტორის ოპერაციულ ლიდერობამდე. ჩემი ტრენინგები და საკონსულტაციო მომსახურება ეფუძნება ამ რეალურ გამოცდილებას."}
+            {english ? "Practical experience across public, private, education and professional organizations, from international donor-funded projects to operational leadership in banking. My training and project management services are grounded in this real-world experience." : "მრავალწლიანი პრაქტიკული გამოცდილება საჯარო, კერძო, საგანმანათლებლო და პროფესიულ ორგანიზაციებში - საერთაშორისო დონორების პროექტებიდან საბანკო სექტორის ოპერაციულ ლიდერობამდე. ჩემი ტრენინგები და პროექტების მართვის სერვისები ეფუძნება ამ რეალურ გამოცდილებას."}
           </p>
         </div>
 

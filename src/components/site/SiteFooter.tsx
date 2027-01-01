@@ -12,11 +12,11 @@ export function SiteFooter() {
             <img src={logo} alt="LN" className="h-9 w-auto object-contain" />
             <div>
               <p className="font-extrabold text-ink">{en ? "Nana Lobjanidze" : "ნანა ლობჯანიძე"}</p>
-              <p className="text-xs text-ink-soft">PMP® · Project Management Consultant · Trainer &amp; Mentor</p>
+              <p className="text-xs text-ink-soft">PMP® Certified Project Manager · Trainer · Mentor · Coach</p>
             </div>
           </div>
           <p className="mt-5 text-sm text-ink-soft max-w-sm leading-relaxed">
-            {en ? "Consulting, training and mentoring for organizations turning projects into measurable results." : "კონსულტაცია, ტრენინგი და მენტორინგი ორგანიზაციებისთვის, რომლებიც პროექტებს რეალურ შედეგებად აქცევენ."}
+            {en ? "Project management, training, mentoring and coaching for organizations turning projects into measurable results." : "პროექტების მართვა, ტრენინგი, მენტორინგი და ქოუჩინგი ორგანიზაციებისთვის, რომლებიც პროექტებს რეალურ შედეგებად აქცევენ."}
           </p>
         </div>
         <div className="md:col-span-3">

@@ -118,7 +118,7 @@ export function TrainingNewsPreview() {
           </div>
           <div className="flex min-w-0 flex-col items-start justify-center p-5">
             <h3 className="text-base font-bold text-ink">Coaching-UP University Georgia</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{en ? "Independent consulting: structuring educational program operations and establishing a sales department." : "დამოუკიდებელი კონსულტაცია: სასწავლო პროგრამების ოპერაციული პროცესების სტრუქტურირება და გაყიდვების დეპარტამენტის შექმნა."}</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">{en ? "Independent project and process management: structuring educational program operations and establishing a sales department." : "პროექტებისა და პროცესების დამოუკიდებელი მართვა: სასწავლო პროგრამების ოპერაციული პროცესების სტრუქტურირება და გაყიდვების დეპარტამენტის შექმნა."}</p>
             <button type="button" disabled={!hydrated} onClick={() => setCollaborationOpen(true)} className="cta-btn mt-5 rounded-full bg-mint px-4 py-3 text-xs font-bold text-navy-deep">{en ? "View collaboration →" : "იხილეთ თანამშრომლობა →"}</button>
           </div>
         </div>
@@ -127,7 +127,7 @@ export function TrainingNewsPreview() {
     <Dialog open={collaborationOpen} onOpenChange={setCollaborationOpen}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-2xl p-3 sm:p-5 [&>button]:hidden">
         <DialogTitle>Coaching-UP University Georgia</DialogTitle>
-        <DialogDescription>Independent Project &amp; Process Management Consultant</DialogDescription>
+        <DialogDescription>Independent Project &amp; Process Manager</DialogDescription>
         <div className="justify-self-end"><DialogClose className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink">{en ? "Close details ×" : "დახურე დეტალები ×"}</DialogClose></div>
         <div onClick={(event) => { if ((event.target as HTMLElement).closest('a[href="#contact"]')) setCollaborationOpen(false); }}>
           <CurrentProjects />

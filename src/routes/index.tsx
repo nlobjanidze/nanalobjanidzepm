@@ -14,18 +14,22 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { ContactForm } from "@/components/site/ContactForm";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { LanguageProvider } from "@/lib/LanguageContext";
-import { LocalizedMetadata } from "@/lib/LocalizedMetadata";
+import { LocalizedMetadata, homepageMetadata } from "@/lib/LocalizedMetadata";
 import { TrainingNewsPreview } from "@/components/site/TrainingArticle";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { lang?: string } => typeof search["lang"] === "string" ? { lang: search["lang"] } : {},
+  loaderDeps: ({ search }) => ({ language: search.lang === "en" ? "en" as const : "ka" as const }),
+  loader: ({ deps }) => ({ language: deps.language }),
   component: Index,
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "პროექტების მართვის ტრენინგები და კონსულტაცია | ნანა ლობჯანიძე" },
-      { name: "description", content: "PMP® სერტიფიცირებული პროექტების მართვის კონსულტანტი და ტრენერი საქართველოში. კორპორაციული ტრენინგები, პროექტების მართვის კონსულტაცია და მენტორინგი." },
-      { property: "og:title", content: "პროექტების მართვის ტრენინგები და კონსულტაცია | ნანა ლობჯანიძე" },
-      { property: "og:description", content: "პროექტების მართვის კორპორაციული ტრენინგები, კონსულტაცია და მენტორინგი საქართველოში." },
+      { title: homepageMetadata[loaderData?.language ?? "ka"].title },
+      { name: "description", content: homepageMetadata[loaderData?.language ?? "ka"].description },
+      { property: "og:title", content: homepageMetadata[loaderData?.language ?? "ka"].title },
+      { property: "og:description", content: homepageMetadata[loaderData?.language ?? "ka"].description },
+      { name: "twitter:title", content: homepageMetadata[loaderData?.language ?? "ka"].title },
+      { name: "twitter:description", content: homepageMetadata[loaderData?.language ?? "ka"].description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nanalobjanidze.ge/" },
       { name: "robots", content: "index, follow, max-image-preview:large" },

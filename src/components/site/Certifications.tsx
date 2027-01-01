@@ -9,6 +9,9 @@ const PMI = [
 ];
 
 const PROFESSIONAL = [
+  { name: "INTERNATIONAL COACH", issuer: "CoachingUP University", year: "21.12.2026", details: "66.5 hours of live training, including 60 hours studying Core Competencies according to ICF standards.", detailsKa: "66.5 საათი ცოცხალი ტრენინგი, მათ შორის 60 საათი ძირითადი კომპეტენციების შესწავლა ICF-ის სტანდარტების შესაბამისად." },
+  { name: "ინოვაციების ბანაკი - ექსპერტი", issuer: "JA Georgia", year: "26.12.2026", details: "Participation as an expert: sharing professional knowledge and experience, supporting innovative ideas and strengthening entrepreneurial skills in young people.", detailsKa: "ექსპერტის სტატუსით მონაწილეობა, პროფესიული ცოდნისა და გამოცდილების გაზიარება, ინოვაციური იდეების განვითარება და ახალგაზრდებში სამეწარმეო უნარების გაძლიერება." },
+  { name: "ინოვაციების ბანაკი - ჟიურის წევრი", issuer: "JA Georgia", year: "26.12.2026", details: "Participation as a jury member: professional and objective evaluation of students’ innovative ideas and supporting entrepreneurial aspirations in young people.", detailsKa: "ჟიურის წევრის სტატუსით მონაწილეობა, მოსწავლეთა ინოვაციური იდეების პროფესიული და ობიექტური შეფასება და ახალგაზრდებში სამეწარმეო მისწრაფებების განვითარება." },
   { name: "Mastering the Art of Cross-Functional Collaboration", issuer: "University of Colorado System", year: "2026" },
   { name: "Executive Leadership", issuer: "LinkedIn", year: "2025" },
   { name: "Becoming an Agile Coach", issuer: "LinkedIn Learning", year: "2025" },
@@ -40,12 +43,13 @@ const ALL_CERTS_EN = ALL_CERTS.map((cert) => ({
   issuer: cert.issuer === "სამოქალაქო საზოგადოების ინსტიტუტი" ? "Civil Society Institute" : cert.issuer,
 }));
 
-function CertItem({ i }: { i: { name: string; issuer: string; year: string } }) {
+function CertItem({ i, english }: { i: { name: string; issuer: string; year: string; details?: string; detailsKa?: string }; english: boolean }) {
   return (
     <li className="h-full rounded-2xl border border-line bg-white p-4 md:p-5 flex items-start justify-between gap-4">
       <div className="min-w-0">
         <p className="font-semibold text-sm md:text-[15px] text-ink leading-snug">{i.name}</p>
         <p className="text-xs md:text-sm text-ink-soft mt-1">{i.issuer}</p>
+        {i.details && <p className="text-xs md:text-sm text-ink-soft mt-2 leading-relaxed">{english ? i.details : i.detailsKa}</p>}
       </div>
       {i.year && (
         <span className="shrink-0 text-xs font-black mt-0.5 tabular-nums" style={{ color: "var(--navy)" }}>{i.year}</span>
@@ -142,7 +146,7 @@ export function Certifications() {
           </div>
           <ul className="mt-5 grid md:grid-cols-2 gap-4 items-stretch">
             {certifications.map((i) => (
-              <CertItem key={i.name} i={i} />
+              <CertItem key={i.name} i={i} english={english} />
             ))}
           </ul>
         </div>

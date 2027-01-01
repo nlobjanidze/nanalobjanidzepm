@@ -13,7 +13,7 @@ export const translations = {
 
     hero: {
       eyebrow:
-        "ნანა ლობჯანიძე · PMP® Certified Project Management Consultant",
+        "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGER · TRAINER · COACH",
       title:
         "ქაოსური პროექტებიდან — მკაფიო, დაგეგმილ და მართვად პროცესებამდე",
       description:
@@ -52,7 +52,7 @@ export const translations = {
 
     hero: {
       eyebrow:
-        "Nana Lobjanidze · PMP® Certified Project Management Consultant",
+        "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGER · TRAINER · COACH",
       title:
         "From chaotic projects to clear, structured and manageable processes",
       description:

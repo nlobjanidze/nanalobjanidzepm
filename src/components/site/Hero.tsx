@@ -133,7 +133,7 @@ export function Hero() {
                 style={{ background: "var(--mint)" }}
               />
 
-              {en ? "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGEMENT CONSULTANT" : "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGEMENT CONSULTANT"}
+              {en ? "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGER · TRAINER · COACH" : "NANA LOBJANIDZE · PMP® CERTIFIED PROJECT MANAGER · TRAINER · COACH"}
             </span>
 
             {/* Main heading */}
@@ -209,7 +209,7 @@ export function Hero() {
           <div className="relative flex justify-center lg:hidden">
             <img
               src={hero}
-              alt={en ? "Nana Lobjanidze - PMP® Certified Project Management Consultant" : "ნანა ლობჯანიძე - PMP® სერტიფიცირებული პროექტების მართვის კონსულტანტი"}
+              alt={en ? "Nana Lobjanidze - PMP® Certified Project Manager · Trainer · Mentor · Coach" : "ნანა ლობჯანიძე - PMP® სერტიფიცირებული პროექტების მენეჯერი · ტრენერი · მენტორი · ქოუჩი"}
               loading="eager"
               className="relative block w-full max-w-none h-auto object-contain"
             />

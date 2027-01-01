@@ -23,7 +23,7 @@ type Engagement = {
 const ENGAGEMENTS: Engagement[] = [
   {
     org: "Nana Lobjanidze × Coaching-UP University Georgia",
-    role: "Independent Project & Process Management Consultant",
+    role: "Independent Project & Process Manager",
     logo: coachingUpLogo,
     logoAlt: "Coaching-UP University Georgia",
     intro:
@@ -72,7 +72,7 @@ const ENGAGEMENTS: Engagement[] = [
 const ENGAGEMENTS_EN: Engagement[] = [
   {
     org: "Nana Lobjanidze × Coaching-UP University Georgia",
-    role: "Independent Project & Process Management Consultant",
+    role: "Independent Project & Process Manager",
     logo: coachingUpLogo,
     logoAlt: "Coaching-UP University Georgia",
     intro: "I help organizations structure their processes, improve operational systems, and build more effective business functions.",
@@ -137,7 +137,7 @@ export function CurrentProjects() {
                 </div>
                 <div className="md:text-right">
                   <div className="text-[13px] font-extrabold uppercase tracking-wider" style={{ color: "var(--navy-deep)" }}>
-                    Independent Project &amp; Process Management Consultant
+                    {e.role}
                   </div>
                   <div className="mt-1 text-sm font-semibold text-ink-soft">{e.org}</div>
                 </div>
@@ -183,7 +183,7 @@ export function CurrentProjects() {
         {/* Approach */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] items-stretch">
           <div className="surface-card p-6 md:p-8 bg-white">
-            <h3 className="heading-md">{english ? "A Results-Oriented Consulting Approach" : "შედეგზე ორიენტირებული საკონსულტაციო მიდგომა"}</h3>
+            <h3 className="heading-md">{english ? "A Results-Oriented Approach" : "შედეგზე ორიენტირებული მიდგომა"}</h3>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft max-w-[78ch]">
               {english ? "My goal is not simply to offer recommendations, but to develop practical systems and tools that organizations can use in their day-to-day operations." : <> ჩემი მიზანია არა მხოლოდ რეკომენდაციების გაცემა, არამედ ისეთი პრაქტიკული სისტემებისა და სამუშაო ინსტრუმენტების შექმნა,
               რომელთა გამოყენებაც ორგანიზაციას ყოველდღიურ საქმიანობაში შეუძლია. </>}
