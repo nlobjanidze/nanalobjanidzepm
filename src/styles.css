@@ -734,3 +734,75 @@ html.dark :is(input, textarea, select) {
 html.dark :is(input, textarea, select)::placeholder {
   color: #91AFC3 !important;
 }
+
+
+/* 2027 dark-mode contrast pass: cover the remaining Tailwind text palettes.
+   This block is intentionally dark-only; the light theme is not modified. */
+html.dark :is(
+  [class~="text-slate-500"], [class~="text-slate-400"], [class~="text-slate-300"],
+  [class~="text-gray-500"], [class~="text-gray-400"], [class~="text-gray-300"],
+  [class~="text-zinc-950"], [class~="text-zinc-900"], [class~="text-zinc-800"],
+  [class~="text-zinc-700"], [class~="text-zinc-600"], [class~="text-zinc-500"],
+  [class~="text-stone-900"], [class~="text-stone-800"], [class~="text-stone-700"],
+  [class~="text-stone-600"], [class~="text-stone-500"],
+  [class~="text-neutral-900"], [class~="text-neutral-800"], [class~="text-neutral-700"],
+  [class~="text-neutral-600"], [class~="text-neutral-500"],
+  [class~="text-blue-950"], [class~="text-blue-900"], [class~="text-blue-800"],
+  [class~="text-indigo-950"], [class~="text-indigo-900"], [class~="text-indigo-800"],
+  [class~="text-black"]
+) {
+  color: #E7F2FA !important;
+}
+
+/* Muted labels and helper text need a softer, but still readable, contrast. */
+html.dark :is(
+  [class~="text-slate-500"], [class~="text-slate-400"],
+  [class~="text-gray-500"], [class~="text-gray-400"],
+  [class~="text-zinc-600"], [class~="text-zinc-500"],
+  [class~="text-stone-600"], [class~="text-stone-500"],
+  [class~="text-neutral-600"], [class~="text-neutral-500"]
+) {
+  color: #B8CDDC !important;
+}
+
+/* Common inline dark text colors used by older components. */
+html.dark :is(p, li, label, small, dt, dd, figcaption, blockquote, input, textarea, select)
+:not([class~="text-white"]):not([class~="text-white/90"]):not([class~="text-white/80"]):not([class~="text-white/75"]):not([class~="text-white/70"]):not([class~="text-white/60"]) {
+  color: var(--foreground);
+}
+
+/* Preserve intentional dark lettering on mint calls-to-action and badges. */
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint-soft)"]
+),
+html.dark :is(
+  [style*="background: var(--mint)"],
+  [style*="background-color: var(--mint)"],
+  [style*="background: var(--mint-soft)"],
+  [style*="background-color: var(--mint-soft)"]
+) :is(span, p, strong, small, label, a) {
+  color: #0E3D6B !important;
+}
+
+/* Keep explicitly white copy on deep brand panels and white utility classes. */
+html.dark [class~="text-white"],
+html.dark [class~="text-white/90"],
+html.dark [class~="text-white/85"],
+html.dark [class~="text-white/80"],
+html.dark [class~="text-white/75"],
+html.dark [class~="text-white/70"],
+html.dark [class~="text-white/60"] {
+  color: #FFFFFF !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #A9C1D3 !important;
+  opacity: 1;
+}
+html.dark :is(input, textarea, select):disabled {
+  color: #A9C1D3 !important;
+  opacity: .85;
+}
