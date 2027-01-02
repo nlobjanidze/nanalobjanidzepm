@@ -6,6 +6,7 @@ import limScreen from "@/assets/lim-screen.jpg";
 import limGroup from "@/assets/lim-group.jpeg";
 import chapterLeaderBadge from "@/assets/chapter-leader-badge.png";
 import sageLogo from "@/assets/sage-logo.jpeg";
+import { Conference2026 } from "./Conference2026";
 
 const ROLES = [
   { org: "PMI Tbilisi, Georgia Chapter", title: "Board Member · Director of Marketing, Communications & Social Media", period: "2024 - დღემდე" },
@@ -48,6 +49,8 @@ export function LeadershipRecognition() {
             {en ? "Global PMI leadership initiatives, chapter board service, international mentoring and professional recognition." : "PMI-ის გლობალური ლიდერული ინიციატივები, ჩაფტერის სამმართველო, საერთაშორისო მენტორული პროგრამები და პროფესიული ჯილდოები."}
           </p>
         </div>
+
+        <Conference2026 />
 
         {/* Featured LIM 2026 */}
         <article

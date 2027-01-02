@@ -39,7 +39,7 @@ const TRAINERS = [
   },
   {
     name: "Nana Lobjanidze - PMP®",
-    bio: "With more than eight years of management experience, Nana shows how to turn business needs into concrete projects, from initiation and planning through delivery, monitoring and outcomes.",
+    bio: "With more than nine years of management experience, Nana shows how to turn business needs into concrete projects, from initiation and planning through delivery, monitoring and outcomes.",
     initials: "NL",
   },
 ];

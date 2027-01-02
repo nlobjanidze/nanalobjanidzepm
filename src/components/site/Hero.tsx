@@ -3,8 +3,8 @@ import heroBanner from "@/assets/nana-header-banner.png";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const STATS = [
-  { k: "+8", v: "წლის მენეჯერული გამოცდილება" },
-  { k: "+4", v: "წელი პროექტების მართვაში" },
+  { k: "+9", v: "წლის მენეჯერული გამოცდილება" },
+  { k: "+5", v: "წელი პროექტების მართვაში" },
   { k: "€60K", v: "გაცემული გრანტი" },
   { k: "80+", v: "წარმატებული პროექტი" },
   { k: "PMP®", v: "Certified PMI · 2024" },
@@ -22,8 +22,8 @@ export function Hero() {
   const { language } = useLanguage();
   const en = language === "en";
   const stats = en ? [
-    { k: "+8", v: "years of management experience" },
-    { k: "+4", v: "years in project management" },
+    { k: "+9", v: "years of management experience" },
+    { k: "+5", v: "years in project management" },
     { k: "€60K", v: "in grants awarded" },
     { k: "80+", v: "successful projects" },
     { k: "PMP®", v: "PMI certified · 2024" },
